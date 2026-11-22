@@ -21,6 +21,7 @@ function stwy_uninstall_site() {
 	delete_option( 'stwy_db_version' );
 	delete_option( 'stwy_settings' );
 	delete_option( 'stwy_backfilled' );
+	$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s", $wpdb->esc_like( '_transient_stwy_ep_' ) . '%', $wpdb->esc_like( '_transient_timeout_stwy_ep_' ) . '%' ) );
 
 	if ( function_exists( 'as_unschedule_all_actions' ) ) {
 		as_unschedule_all_actions( '', array(), 'storewhy' );

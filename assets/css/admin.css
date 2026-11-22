@@ -102,3 +102,55 @@
 	.stwy-bar { fill: CanvasText; }
 	.stwy-change, .stwy-marker { stroke: Highlight; fill: Highlight; }
 }
+
+/* What stood out (includes/anomalies.php). */
+.stwy-episodes {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+	gap: 12px;
+	margin: 0 0 20px;
+}
+
+.stwy-episode {
+	padding: 12px 14px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-left: 4px solid #4a3aa7;
+}
+
+.stwy-episode.stwy-drop {
+	border-left-color: #b32d2e;
+}
+
+.stwy-episode.stwy-rise {
+	border-left-color: #00703c;
+}
+
+.stwy-episode h3 {
+	margin: 0 0 4px;
+	font-size: 14px;
+}
+
+.stwy-dir {
+	margin-right: 4px;
+	font-weight: 600;
+}
+
+.stwy-drop .stwy-dir {
+	color: #b32d2e;
+}
+
+.stwy-rise .stwy-dir {
+	color: #00703c;
+}
+
+.stwy-when,
+.stwy-also {
+	margin: 0 0 6px;
+	color: #50575e;
+}
+
+.stwy-episode ul {
+	margin: 4px 0 0 18px;
+	list-style: disc;
+}

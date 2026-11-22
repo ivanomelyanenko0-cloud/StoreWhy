@@ -90,6 +90,67 @@ function stwy_events_by_day( $days ) {
 }
 
 /**
+ * "What stood out": whole-store episodes over the last 12 months of data,
+ * each with what changed on the site around it.
+ */
+function stwy_render_store_episodes() {
+	$found = stwy_find_store_episodes( 365 );
+	?>
+	<h2><?php esc_html_e( 'What stood out', 'storewhy' ); ?></h2>
+	<p class="description"><?php esc_html_e( 'Days when the whole store was well above or below its usual level for that weekday (the median of the four weeks before), over the last 12 months, next to what changed on the site around them. A change listed here happened at the same time; whether it caused anything is for you to judge.', 'storewhy' ); ?></p>
+	<?php if ( ! $found['data_start'] ) : ?>
+		<p><?php esc_html_e( 'No data yet.', 'storewhy' ); ?></p>
+	<?php elseif ( $found['ready_from'] > wp_date( 'Y-m-d' ) ) : ?>
+		<p>
+			<?php
+			/* translators: %s: date. */
+			echo esc_html( sprintf( __( 'Each day is compared with the same weekday over the four weeks before it, so unusual days can be spotted from %s.', 'storewhy' ), wp_date( get_option( 'date_format' ), strtotime( $found['ready_from'] . ' 12:00:00' ) ) ) );
+			?>
+		</p>
+	<?php elseif ( empty( $found['episodes'] ) ) : ?>
+		<p><?php esc_html_e( 'Nothing unusual: every day stayed close to the usual level for its weekday. Days with very few orders are not judged, since a small shop\'s numbers swing a lot on their own.', 'storewhy' ); ?></p>
+	<?php else : ?>
+		<div class="stwy-episodes">
+			<?php foreach ( array_slice( $found['episodes'], 0, 12 ) as $episode ) : ?>
+				<?php $changes = stwy_changes_around( $episode ); ?>
+				<section class="stwy-episode stwy-<?php echo esc_attr( $episode['direction'] ); ?>">
+					<h3>
+						<span class="stwy-dir"><?php echo 'drop' === $episode['direction'] ? esc_html__( '▼ Drop', 'storewhy' ) : esc_html__( '▲ Rise', 'storewhy' ); ?></span>
+						<?php echo esc_html( stwy_episode_subject( $episode ) ); ?>
+					</h3>
+					<p class="stwy-when"><?php echo esc_html( stwy_episode_period( $episode ) ); ?></p>
+					<p><?php echo esc_html( stwy_episode_numbers( $episode ) ); ?></p>
+					<?php
+					foreach ( $episode['also'] as $child ) {
+						/* translators: 1: what else moved, 2: signed percentage. */
+						echo '<p class="stwy-also">' . esc_html( sprintf( __( 'Also: %1$s %2$s', 'storewhy' ), stwy_episode_subject( $child ), sprintf( '%s%d%%', $child['change'] < 0 ? '−' : '+', (int) round( abs( $child['change'] ) * 100 ) ) ) ) . '</p>';
+					}
+					?>
+					<p class="stwy-nearby"><?php echo esc_html( stwy_episode_nearby_text( $episode, $changes ) ); ?></p>
+					<?php if ( $changes ) : ?>
+						<ul>
+							<?php foreach ( $changes as $change ) : ?>
+								<li><?php echo esc_html( wp_date( 'j M, ' . get_option( 'time_format' ), strtotime( $change['occurred_at'] . ' UTC' ) ) . ' — ' . stwy_describe_event( $change ) ); ?></li>
+							<?php endforeach; ?>
+						</ul>
+					<?php endif; ?>
+					<?php
+					/**
+					 * Fires at the end of an episode card (StoreWhy Pro adds its AI explanation here).
+					 *
+					 * @param array   $episode Episode.
+					 * @param array[] $changes Changes around it.
+					 */
+					do_action( 'stwy_episode_card_after', $episode, $changes );
+					?>
+				</section>
+			<?php endforeach; ?>
+		</div>
+	<?php endif; ?>
+	<?php
+}
+
+/**
  * Renders the page.
  */
 function stwy_render_admin_page() {
@@ -138,9 +199,12 @@ function stwy_render_admin_page() {
 		<?php if ( defined( 'STWYP_VERSION' ) ) : ?>
 			<p><a href="<?php echo esc_url( admin_url( 'admin.php?page=storewhy-insights' ) ); ?>"><?php esc_html_e( 'Open Insights: what stood out, by product and category, over up to 12 months →', 'storewhy' ); ?></a></p>
 		<?php else : ?>
-			<p class="description"><?php esc_html_e( 'StoreWhy Pro spots unusual days for each product and category over up to 12 months and lists what changed around them.', 'storewhy' ); ?></p>
+			<p class="description"><?php esc_html_e( 'StoreWhy Pro looks for unusual days in each product and category too, and can explain an episode in plain words from the facts.', 'storewhy' ); ?></p>
 		<?php endif; ?>
 		<?php stwy_render_charts( $store, $events ); ?>
+
+		<?php stwy_render_store_episodes(); ?>
+
 		<table class="widefat striped stwy-days">
 			<thead>
 				<tr>

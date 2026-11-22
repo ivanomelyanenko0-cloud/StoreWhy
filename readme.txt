@@ -3,7 +3,7 @@ Contributors: lukystile
 Tags: woocommerce analytics, sales report, woocommerce reports, product views, analytics
 Requires at least: 6.3
 Tested up to: 7.1
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -14,6 +14,7 @@ WooCommerce analytics with context: daily sales, product views and add-to-cart i
 
 Most reports tell you *what* happened: sales went down on Tuesday. **StoreWhy**, a WooCommerce analytics and sales report plugin, puts your numbers next to *what changed on your site* that day, so the likely reason is right there: a promo banner was removed, a free-shipping bar was switched off, a product went out of stock, a price changed, a plugin was updated.
 
+* **What stood out.** StoreWhy spots the days when the whole store was well above or below its usual level, for revenue and for product views, and lists what changed on the site around them. Each day is compared with the median of the same weekday over the four weeks before it, so a quiet Sunday is not flagged for being a Sunday, and days with very few orders are not judged at all, so two orders instead of four is not called a 50% drop. Consecutive unusual days are grouped into one episode.
 * **Two simple charts** for the last 30 days: revenue and product views per day, with a marker on every day something changed on the site.
 * **Day-by-day table** with orders, revenue, product views, add-to-cart, and the list of changes for that day.
 * **Top products** with views, add-to-cart, units sold, revenue and a views-to-purchase rate.
@@ -46,6 +47,14 @@ This plugin does not connect to any external service. All numbers are calculated
 
 Open **WooCommerce → StoreWhy** and find the day the numbers changed. The day-by-day table shows orders, revenue, product views and add-to-cart next to everything that changed on the site that day, such as a price change, a product going out of stock, a removed promo banner or a plugin update. StoreWhy shows what changed around the drop; deciding whether it caused it is up to you.
 
+= How does StoreWhy decide a day was unusual? =
+
+It compares the day with the median of the same weekday over the four weeks before it. A day counts as unusual when revenue moves 40% or more (60% for product views) and the change is also bigger than normal day-to-day noise for that volume. Days when the store usually gets fewer than 3 orders (or 30 product views) are skipped. Developers can change these with the `stwy_anomaly_threshold`, `stwy_min_baselines` and `stwy_min_sigma` filters.
+
+= When do the first unusual days show up? =
+
+Each day needs four weeks of history before it. StoreWhy fills in the last 30 days of orders on first use, so sales comparisons start right away; product views are counted from the day you activate the plugin, so view comparisons start four weeks later.
+
 = Where do the order numbers come from? =
 
 From your WooCommerce orders with a paid or on-hold status, minus refunds, grouped by the day the order was placed in your site's time zone.
@@ -73,6 +82,11 @@ StoreWhy's daily numbers are removed. The change timeline is shared with other C
 3. Top products with the views-to-purchase rate, and settings.
 
 == Changelog ==
+
+= 1.1.0 =
+* New: "What stood out" on the dashboard. Days when the whole store's revenue or product views were well above or below the usual level for that weekday, grouped into episodes, each with the changes recorded on the site around it and a plain note that happening at the same time does not prove a cause.
+* New: AI agent requests that waited for approval in Tillkeeper, and rejected or failed ones, now appear in the change timeline with their own wording.
+* For developers: the `stwy_anomaly_threshold`, `stwy_min_baselines`, `stwy_min_sigma` and `stwy_lookback_days` filters, and the `stwy_episode_card_after` action.
 
 = 1.0.0 =
 * First public release.

@@ -102,6 +102,18 @@ function stwy_describe_event( array $row ) {
 		case 'tillkeeper/agent_write':
 			/* translators: 1: ability name, 2: object. */
 			return sprintf( __( 'AI agent change via %1$s on %2$s', 'storewhy' ), $get( 'ability' ), $title );
+
+		case 'tillkeeper/agent_requested':
+			/* translators: 1: ability name, 2: object. */
+			return sprintf( __( 'AI agent asked to run %1$s on %2$s (waiting for approval)', 'storewhy' ), $get( 'ability' ), $title );
+
+		case 'tillkeeper/agent_rejected':
+			/* translators: 1: ability name, 2: object. */
+			return sprintf( __( 'AI agent request rejected: %1$s on %2$s', 'storewhy' ), $get( 'ability' ), $title );
+
+		case 'tillkeeper/agent_approval_failed':
+			/* translators: 1: ability name, 2: object. */
+			return sprintf( __( 'Approved AI agent request failed to run: %1$s on %2$s', 'storewhy' ), $get( 'ability' ), $title );
 	}
 
 	/* translators: 1: source, 2: event name. */
