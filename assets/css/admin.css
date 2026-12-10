@@ -154,3 +154,112 @@
 	margin: 4px 0 0 18px;
 	list-style: disc;
 }
+
+/* Jump to a day, day page, notes */
+.stwy-day-jump,
+.stwy-day-nav form,
+.stwy-note-form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 12px 0;
+}
+
+.stwy-day-nav {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 16px;
+	margin: 8px 0 16px;
+}
+
+.stwy-day-nav form {
+	margin: 0;
+}
+
+.stwy-back {
+	margin: 12px 0 0;
+}
+
+.stwy-day-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+	gap: 12px;
+	max-width: 1100px;
+}
+
+.stwy-day-card {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-left: 4px solid #c3c4c7;
+	padding: 10px 12px;
+}
+
+.stwy-day-card.stwy-verdict-above {
+	border-left-color: #00703c;
+}
+
+.stwy-day-card.stwy-verdict-below {
+	border-left-color: #b32d2e;
+}
+
+.stwy-day-label {
+	color: #50575e;
+}
+
+.stwy-day-value {
+	font-size: 22px;
+	font-weight: 600;
+	line-height: 1.3;
+	color: #1d2327;
+}
+
+.stwy-day-usual {
+	color: #50575e;
+}
+
+.stwy-day-verdict {
+	font-weight: 600;
+}
+
+.stwy-verdict-above .stwy-day-verdict {
+	color: #00703c;
+}
+
+.stwy-verdict-below .stwy-day-verdict {
+	color: #b32d2e;
+}
+
+.stwy-event-list,
+.stwy-note-list {
+	margin: 4px 0 8px 18px;
+	list-style: disc;
+}
+
+.stwy-event-when,
+.stwy-note-when {
+	color: #50575e;
+	margin-right: 4px;
+}
+
+.stwy-note-delete {
+	display: inline;
+	margin-left: 6px;
+}
+
+.stwy-open-day {
+	margin: 6px 0 0;
+}
+
+.stwy-views-source {
+	margin: 8px 0;
+}
+
+.stwy-views-source legend {
+	font-weight: 600;
+	margin-bottom: 4px;
+}

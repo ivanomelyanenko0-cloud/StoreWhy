@@ -439,7 +439,8 @@ function stwy_changes_around( array $episode, $limit = 5 ) {
 			} else {
 				continue; // Another product's change says nothing about this one.
 			}
-		} elseif ( in_array( $row['source'], array( 'heralda', 'proofblocks' ), true ) || 'page' === $row['object_type'] ) {
+		} elseif ( 'note' === $row['source'] || in_array( $row['source'], array( 'heralda', 'proofblocks' ), true ) || 'page' === $row['object_type'] ) {
+			// A note is a person saying what happened off the site: as telling as a promotion change.
 			$rank = 1;
 		} else {
 			$rank = 2;

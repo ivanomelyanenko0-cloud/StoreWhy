@@ -10,6 +10,11 @@
  * Rows hold IDs, types and before/after values of settings only - never
  * customer names, emails, addresses or order contents.
  *
+ * Notes (source 'note') are the one exception to "plugins report": a store
+ * manager writes them by hand ("newsletter sent", "ad campaign started"),
+ * so the change timeline also shows what happened off the site. They are
+ * kept until deleted, not pruned with the other events.
+ *
  * @package CognitoLabJournal
  */
 
@@ -24,6 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'CLJOURNAL_CONTRACT_VERSION', 1 );
 define( 'CLJOURNAL_DB_VERSION', 1 );
 define( 'CLJOURNAL_CRON_HOOK', 'cljournal_prune' );
+define( 'CLJOURNAL_NOTE_MAX_LENGTH', 200 );
 
 /**
  * @return string Fully prefixed table name.
@@ -137,6 +143,11 @@ function cljournal_record( $source, $event, $args = array() ) {
 	}
 
 	$key = $row['source'] . '|' . $row['event'] . '|' . $row['object_type'] . '|' . $row['object_id'];
+	if ( 0 === $row['object_id'] ) {
+		// Site-wide events have no object to tell them apart: two plugins
+		// activated in one bulk action are two events, not one repeated.
+		$key .= '|' . md5( (string) wp_json_encode( array_diff_key( $row['data'], array( 'before' => true, 'after' => true ) ) ) );
+	}
 	cljournal_buffer( $key, $row );
 }
 
@@ -155,8 +166,8 @@ add_action( 'cognitolab_journal_event', 'cljournal_handle_event', 10, 3 );
 /**
  * Request-scoped write buffer.
  *
- * @param string|null $key Dedup key; null returns and clears the buffer.
- * @param array|null  $row Row to store under $key.
+ * @param string|null      $key Dedup key; null returns and clears the buffer.
+ * @param array|false|null $row Row to store under $key; false drops the row buffered under $key.
  * @return array Buffered rows when called with no arguments.
  */
 function cljournal_buffer( $key = null, $row = null ) {
@@ -169,10 +180,21 @@ function cljournal_buffer( $key = null, $row = null ) {
 		return $out;
 	}
 
+	if ( false === $row ) {
+		unset( $rows[ $key ] );
+		return array();
+	}
+
 	if ( isset( $rows[ $key ] ) ) {
 		// Keep the first "before" and the latest "after" when an event repeats.
 		$first = $rows[ $key ]['data'];
 		$row['data'] = array_merge( $row['data'], array_intersect_key( $first, array( 'before' => true ) ) );
+
+		// Changed and changed back within one request: nothing changed.
+		if ( isset( $row['data']['before'], $row['data']['after'] ) && $row['data']['before'] === $row['data']['after'] ) {
+			unset( $rows[ $key ] );
+			return array();
+		}
 	}
 	$rows[ $key ] = $row;
 
@@ -300,6 +322,50 @@ function cljournal_query( $args = array() ) {
 }
 
 /**
+ * Adds a note written by a person. Written at once rather than buffered, so
+ * the screen that added it can show it straight away.
+ *
+ * @param string $text Plain text; trimmed to CLJOURNAL_NOTE_MAX_LENGTH characters.
+ * @param int    $time Unix timestamp the note is about.
+ * @return int Row ID, 0 on failure.
+ */
+function cljournal_add_note( $text, $time ) {
+	global $wpdb;
+
+	$text = trim( sanitize_text_field( (string) $text ) );
+	$text = function_exists( 'mb_substr' ) ? mb_substr( $text, 0, CLJOURNAL_NOTE_MAX_LENGTH ) : substr( $text, 0, CLJOURNAL_NOTE_MAX_LENGTH );
+	if ( '' === $text || (int) get_option( 'cljournal_db_version', 0 ) < 1 ) {
+		return 0;
+	}
+
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- this plugin's own table.
+	$ok = $wpdb->insert(
+		cljournal_table(),
+		array(
+			'occurred_at' => gmdate( 'Y-m-d H:i:s', (int) $time ),
+			'source'      => 'note',
+			'event'       => 'added',
+			'object_type' => 'site',
+			'object_id'   => 0,
+			'actor_id'    => get_current_user_id(),
+			'data'        => wp_json_encode( array( 'text' => $text ) ),
+		),
+		array( '%s', '%s', '%s', '%s', '%d', '%d', '%s' )
+	);
+	return $ok ? (int) $wpdb->insert_id : 0;
+}
+
+/**
+ * @param int $id Row ID of a note.
+ * @return bool Whether a note was deleted (other events can't be).
+ */
+function cljournal_delete_note( $id ) {
+	global $wpdb;
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- this plugin's own table.
+	return (bool) $wpdb->delete( cljournal_table(), array( 'id' => absint( $id ), 'source' => 'note' ), array( '%d', '%s' ) );
+}
+
+/**
  * @return string[] Distinct sources present in the journal.
  */
 function cljournal_sources() {
@@ -322,7 +388,7 @@ function cljournal_prune() {
 	$days = max( 1, (int) apply_filters( 'cljournal_retention_days', 90 ) );
 
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- retention cleanup of this plugin's own table.
-	$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE occurred_at < %s', cljournal_table(), gmdate( 'Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS ) ) );
+	$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE occurred_at < %s AND source <> %s', cljournal_table(), gmdate( 'Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS ), 'note' ) );
 }
 add_action( CLJOURNAL_CRON_HOOK, 'cljournal_prune' );
 

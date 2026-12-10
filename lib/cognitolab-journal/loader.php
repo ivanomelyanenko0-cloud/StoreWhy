@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( ! isset( $GLOBALS['cljournal_candidates'] ) || ! is_array( $GLOBALS['cljournal_candidates'] ) ) {
 	$GLOBALS['cljournal_candidates'] = array();
 }
-$GLOBALS['cljournal_candidates']['0.1.0'] = __DIR__;
+$GLOBALS['cljournal_candidates']['0.3.0'] = __DIR__;
 
 if ( ! function_exists( 'cljournal_boot' ) ) {
 	/**

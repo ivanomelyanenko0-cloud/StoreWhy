@@ -59,7 +59,17 @@ function stwy_handle_settings() {
 		wp_die( esc_html__( 'You are not allowed to do this.', 'storewhy' ) );
 	}
 	check_admin_referer( 'stwy_settings' );
-	stwy_update_settings( array( 'track_views' => ! empty( $_POST['track_views'] ) ) );
+	$before = stwy_active_view_source();
+	stwy_update_settings(
+		array(
+			'track_views'  => ! empty( $_POST['track_views'] ),
+			'views_source' => isset( $_POST['views_source'] ) ? sanitize_key( wp_unslash( $_POST['views_source'] ) ) : 'auto',
+		)
+	);
+	if ( stwy_active_view_source() !== $before ) {
+		// Views now come from elsewhere: recount the visible period from the new source.
+		stwy_queue_rebuild( 30 );
+	}
 	wp_safe_redirect( add_query_arg( array( 'page' => 'storewhy', 'stwy_saved' => 1 ), admin_url( 'admin.php' ) ) );
 	exit;
 }
@@ -127,6 +137,7 @@ function stwy_render_store_episodes() {
 					}
 					?>
 					<p class="stwy-nearby"><?php echo esc_html( stwy_episode_nearby_text( $episode, $changes ) ); ?></p>
+					<p class="stwy-open-day"><a href="<?php echo esc_url( stwy_day_url( $episode['start'] ) ); ?>"><?php echo esc_html( sprintf( /* translators: %s: date. */ __( 'What happened on %s? →', 'storewhy' ), wp_date( 'j M', strtotime( $episode['start'] . ' 12:00:00' ) ) ) ); ?></a></p>
 					<?php if ( $changes ) : ?>
 						<ul>
 							<?php foreach ( $changes as $change ) : ?>
@@ -155,6 +166,15 @@ function stwy_render_store_episodes() {
  */
 function stwy_render_admin_page() {
 	if ( ! current_user_can( 'manage_woocommerce' ) ) {
+		return;
+	}
+
+	stwy_refresh_today_views();
+
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only view selection.
+	$day = isset( $_GET['day'] ) ? sanitize_text_field( wp_unslash( $_GET['day'] ) ) : '';
+	if ( '' !== $day && stwy_is_valid_day( $day ) && $day <= wp_date( 'Y-m-d' ) ) {
+		stwy_render_day_page( $day );
 		return;
 	}
 
@@ -190,6 +210,14 @@ function stwy_render_admin_page() {
 		<?php if ( $saved ) : ?>
 			<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Settings saved.', 'storewhy' ); ?></p></div>
 		<?php endif; ?>
+		<?php stwy_render_note_notice(); ?>
+
+		<form method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>" class="stwy-day-jump">
+			<input type="hidden" name="page" value="storewhy" />
+			<label for="stwy-day-jump"><?php esc_html_e( 'What happened on', 'storewhy' ); ?></label>
+			<input type="date" id="stwy-day-jump" name="day" value="<?php echo esc_attr( wp_date( 'Y-m-d', time() - DAY_IN_SECONDS ) ); ?>" max="<?php echo esc_attr( wp_date( 'Y-m-d' ) ); ?>" required />
+			<?php submit_button( __( 'Show the day', 'storewhy' ), 'secondary', '', false ); ?>
+		</form>
 
 		<?php if ( ! $has_data ) : ?>
 			<div class="notice notice-info"><p><?php esc_html_e( 'StoreWhy is filling in the last 30 days from your orders in the background. Numbers appear here within a few minutes; product views start counting from today.', 'storewhy' ); ?></p></div>
@@ -220,7 +248,7 @@ function stwy_render_admin_page() {
 				<?php foreach ( $store as $day => $row ) : ?>
 					<?php $day_events = isset( $events[ $day ] ) ? $events[ $day ] : array(); ?>
 					<tr class="<?php echo $day_events ? 'stwy-has-changes' : ''; ?>">
-						<td><?php echo esc_html( wp_date( 'D, ' . get_option( 'date_format' ), strtotime( $day . ' 12:00:00' ) ) ); ?></td>
+						<td><a href="<?php echo esc_url( stwy_day_url( $day ) ); ?>"><?php echo esc_html( wp_date( 'D, ' . get_option( 'date_format' ), strtotime( $day . ' 12:00:00' ) ) ); ?></a></td>
 						<td class="num"><?php echo esc_html( number_format_i18n( (int) $row['orders'] ) ); ?></td>
 						<td class="num"><?php echo wp_kses_post( wc_price( (float) $row['revenue'] ) ); ?></td>
 						<td class="num"><?php echo esc_html( number_format_i18n( (int) $row['views'] ) ); ?></td>
@@ -248,6 +276,8 @@ function stwy_render_admin_page() {
 				<?php endforeach; ?>
 			</tbody>
 		</table>
+
+		<?php stwy_render_notes( stwy_notes_between( wp_date( 'Y-m-d', time() - 29 * DAY_IN_SECONDS ), wp_date( 'Y-m-d' ) ), wp_date( 'Y-m-d' ) ); ?>
 
 		<h2><?php esc_html_e( 'Top products, last 30 days', 'storewhy' ); ?></h2>
 		<?php if ( empty( $top ) ) : ?>
@@ -287,7 +317,25 @@ function stwy_render_admin_page() {
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="stwy_settings" />
 			<?php wp_nonce_field( 'stwy_settings' ); ?>
-			<p><label><input type="checkbox" name="track_views" value="1" <?php checked( $settings['track_views'] ); ?> /> <?php esc_html_e( 'Count product page views (anonymous: no cookies, nothing stored about visitors)', 'storewhy' ); ?></label></p>
+			<?php $sources = stwy_available_view_sources(); ?>
+			<?php if ( $sources ) : ?>
+				<fieldset class="stwy-views-source">
+					<legend><?php esc_html_e( 'Product views', 'storewhy' ); ?></legend>
+					<label><input type="radio" name="views_source" value="auto" <?php checked( 'auto', $settings['views_source'] ); ?> /> <?php echo esc_html( sprintf( /* translators: %s: analytics plugin name. */ __( 'From %s (recommended: the same numbers you see there, history included)', 'storewhy' ), reset( $sources ) ) ); ?></label><br />
+					<?php foreach ( array_slice( $sources, 1, null, true ) as $key => $name ) : ?>
+						<label><input type="radio" name="views_source" value="<?php echo esc_attr( $key ); ?>" <?php checked( $key, $settings['views_source'] ); ?> /> <?php echo esc_html( sprintf( /* translators: %s: analytics plugin name. */ __( 'From %s', 'storewhy' ), $name ) ); ?></label><br />
+					<?php endforeach; ?>
+					<label><input type="radio" name="views_source" value="own" <?php checked( 'own', $settings['views_source'] ); ?> /> <?php esc_html_e( 'StoreWhy\'s own counter', 'storewhy' ); ?></label>
+				</fieldset>
+				<?php if ( 'own' === $settings['views_source'] ) : ?>
+					<p><label><input type="checkbox" name="track_views" value="1" <?php checked( $settings['track_views'] ); ?> /> <?php esc_html_e( 'Count product page views (anonymous: no cookies, nothing stored about visitors)', 'storewhy' ); ?></label></p>
+				<?php elseif ( $settings['track_views'] ) : ?>
+					<input type="hidden" name="track_views" value="1" />
+				<?php endif; ?>
+			<?php else : ?>
+				<p><label><input type="checkbox" name="track_views" value="1" <?php checked( $settings['track_views'] ); ?> /> <?php esc_html_e( 'Count product page views (anonymous: no cookies, nothing stored about visitors)', 'storewhy' ); ?></label></p>
+				<p class="description"><?php esc_html_e( 'If you use Burst Statistics or Independent Analytics, StoreWhy can take product views from there instead.', 'storewhy' ); ?></p>
+			<?php endif; ?>
 			<?php submit_button( __( 'Save settings', 'storewhy' ), 'primary', 'submit', false ); ?>
 		</form>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="stwy-actions">

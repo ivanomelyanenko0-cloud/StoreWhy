@@ -82,8 +82,10 @@ function stwy_bump( $product_id, $column ) {
 }
 
 /**
- * Recomputes the order-based columns of one day from WooCommerce orders.
- * Views and add-to-cart are live counters and are left untouched.
+ * Recomputes the order-based columns of one day from WooCommerce orders,
+ * and the views when they come from an analytics plugin. Add-to-cart, and
+ * views from StoreWhy's own counter, are live counters and are left
+ * untouched.
  *
  * @param string $day 'Y-m-d' in site time.
  * @return bool False on a bad date or missing WooCommerce.
@@ -180,6 +182,8 @@ function stwy_collect_day( $day ) {
 		);
 	}
 	// phpcs:enable
+
+	stwy_collect_external_views( $date, $start, $end );
 
 	return true;
 }

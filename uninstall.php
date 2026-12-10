@@ -39,6 +39,7 @@ function stwy_uninstall_site() {
 	// phpcs:enable
 	delete_option( 'cljournal_consumers' );
 	delete_option( 'cljournal_db_version' );
+	delete_option( 'cljournal_coupons_checked' );
 	wp_clear_scheduled_hook( 'cljournal_prune' );
 }
 

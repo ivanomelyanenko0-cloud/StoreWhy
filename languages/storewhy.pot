@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: StoreWhy – Sales Analytics & Change Timeline for WooCommerce 1.1.0\n"
+"Project-Id-Version: StoreWhy – Sales Analytics & Change Timeline for WooCommerce 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/storewhy\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-22T03:58:34+00:00\n"
+"POT-Creation-Date: 2026-12-10T21:59:32+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.7.1\n"
 "X-Domain: storewhy\n"
@@ -36,218 +36,263 @@ msgstr ""
 
 #: includes/admin-page.php:19
 #: includes/admin-page.php:20
-#: includes/admin-page.php:178
+#: includes/admin-page.php:198
 msgid "StoreWhy"
 msgstr ""
 
 #: includes/admin-page.php:44
 #: includes/admin-page.php:59
+#: includes/notes.php:29
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: includes/admin-page.php:99
+#: includes/admin-page.php:109
 msgid "What stood out"
 msgstr ""
 
-#: includes/admin-page.php:100
+#: includes/admin-page.php:110
 msgid "Days when the whole store was well above or below its usual level for that weekday (the median of the four weeks before), over the last 12 months, next to what changed on the site around them. A change listed here happened at the same time; whether it caused anything is for you to judge."
 msgstr ""
 
-#: includes/admin-page.php:102
+#: includes/admin-page.php:112
 msgid "No data yet."
 msgstr ""
 
 #. translators: %s: date.
-#: includes/admin-page.php:107
+#: includes/admin-page.php:117
 msgid "Each day is compared with the same weekday over the four weeks before it, so unusual days can be spotted from %s."
 msgstr ""
 
-#: includes/admin-page.php:111
+#: includes/admin-page.php:121
 msgid "Nothing unusual: every day stayed close to the usual level for its weekday. Days with very few orders are not judged, since a small shop's numbers swing a lot on their own."
 msgstr ""
 
-#: includes/admin-page.php:118
+#: includes/admin-page.php:128
 msgid "▼ Drop"
 msgstr ""
 
-#: includes/admin-page.php:118
+#: includes/admin-page.php:128
 msgid "▲ Rise"
 msgstr ""
 
 #. translators: 1: what else moved, 2: signed percentage.
-#: includes/admin-page.php:126
+#: includes/admin-page.php:136
 msgid "Also: %1$s %2$s"
 msgstr ""
 
-#: includes/admin-page.php:179
+#. translators: %s: date.
+#: includes/admin-page.php:140
+msgid "What happened on %s? →"
+msgstr ""
+
+#: includes/admin-page.php:199
 msgid "Your store, day by day, next to what changed on the site. Views and add-to-cart are counted anonymously: no cookies, no personal data."
 msgstr ""
 
 #. translators: %d: number of days queued.
-#: includes/admin-page.php:185
+#: includes/admin-page.php:205
 msgid "%d day queued for rebuilding. Numbers appear within a few minutes."
 msgid_plural "%d days queued for rebuilding. Numbers appear within a few minutes."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin-page.php:191
+#: includes/admin-page.php:211
 msgid "Settings saved."
 msgstr ""
 
-#: includes/admin-page.php:195
+#: includes/admin-page.php:217
+msgid "What happened on"
+msgstr ""
+
+#: includes/admin-page.php:219
+msgid "Show the day"
+msgstr ""
+
+#: includes/admin-page.php:223
 msgid "StoreWhy is filling in the last 30 days from your orders in the background. Numbers appear here within a few minutes; product views start counting from today."
 msgstr ""
 
-#: includes/admin-page.php:198
+#: includes/admin-page.php:226
 msgid "Last 30 days"
 msgstr ""
 
-#: includes/admin-page.php:200
+#: includes/admin-page.php:228
 msgid "Open Insights: what stood out, by product and category, over up to 12 months →"
 msgstr ""
 
-#: includes/admin-page.php:202
+#: includes/admin-page.php:230
 msgid "StoreWhy Pro looks for unusual days in each product and category too, and can explain an episode in plain words from the facts."
 msgstr ""
 
-#: includes/admin-page.php:211
+#: includes/admin-page.php:239
+#: includes/notes.php:103
 msgid "Day"
 msgstr ""
 
-#: includes/admin-page.php:212
+#: includes/admin-page.php:240
+#: includes/day-page.php:21
 msgid "Orders"
 msgstr ""
 
-#: includes/admin-page.php:213
-#: includes/admin-page.php:263
+#: includes/admin-page.php:241
+#: includes/admin-page.php:293
+#: includes/day-page.php:20
+#: includes/day-page.php:315
 msgid "Revenue"
 msgstr ""
 
-#: includes/admin-page.php:214
+#: includes/admin-page.php:242
+#: includes/admin-page.php:323
+#: includes/day-page.php:23
 msgid "Product views"
 msgstr ""
 
-#: includes/admin-page.php:215
-#: includes/admin-page.php:261
+#: includes/admin-page.php:243
+#: includes/admin-page.php:291
+#: includes/day-page.php:24
+#: includes/day-page.php:313
 msgid "Add to cart"
 msgstr ""
 
-#: includes/admin-page.php:216
+#: includes/admin-page.php:244
 msgid "What changed that day"
 msgstr ""
 
 #. translators: %d: number of changes.
-#: includes/admin-page.php:234
+#: includes/admin-page.php:262
 msgid "%d change"
 msgid_plural "%d changes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin-page.php:252
+#: includes/admin-page.php:282
 msgid "Top products, last 30 days"
 msgstr ""
 
-#: includes/admin-page.php:254
+#: includes/admin-page.php:284
 msgid "No product data yet."
 msgstr ""
 
-#: includes/admin-page.php:259
+#: includes/admin-page.php:289
+#: includes/day-page.php:311
 msgid "Product"
 msgstr ""
 
-#: includes/admin-page.php:260
+#: includes/admin-page.php:290
+#: includes/day-page.php:312
 msgid "Views"
 msgstr ""
 
-#: includes/admin-page.php:262
+#: includes/admin-page.php:292
+#: includes/day-page.php:314
 msgid "Units sold"
 msgstr ""
 
-#: includes/admin-page.php:264
+#: includes/admin-page.php:294
 msgid "Views → purchase"
 msgstr ""
 
-#: includes/admin-page.php:286
+#: includes/admin-page.php:316
 msgid "Settings"
 msgstr ""
 
-#: includes/admin-page.php:290
+#. translators: %s: analytics plugin name.
+#: includes/admin-page.php:324
+msgid "From %s (recommended: the same numbers you see there, history included)"
+msgstr ""
+
+#. translators: %s: analytics plugin name.
+#: includes/admin-page.php:326
+msgid "From %s"
+msgstr ""
+
+#: includes/admin-page.php:328
+#: includes/view-sources.php:99
+msgid "StoreWhy's own counter"
+msgstr ""
+
+#: includes/admin-page.php:331
+#: includes/admin-page.php:336
 msgid "Count product page views (anonymous: no cookies, nothing stored about visitors)"
 msgstr ""
 
-#: includes/admin-page.php:291
+#: includes/admin-page.php:337
+msgid "If you use Burst Statistics or Independent Analytics, StoreWhy can take product views from there instead."
+msgstr ""
+
+#: includes/admin-page.php:339
 msgid "Save settings"
 msgstr ""
 
-#: includes/admin-page.php:296
+#: includes/admin-page.php:344
 msgid "Numbers update automatically when orders change. If something looks off, recount the last 30 days from your orders:"
 msgstr ""
 
-#: includes/admin-page.php:297
+#: includes/admin-page.php:345
 msgid "Recount last 30 days"
 msgstr ""
 
-#: includes/anomalies.php:476
+#: includes/anomalies.php:477
 msgid "revenue"
 msgstr ""
 
-#: includes/anomalies.php:477
+#: includes/anomalies.php:478
 msgid "product views"
 msgstr ""
 
-#: includes/anomalies.php:478
+#: includes/anomalies.php:479
 msgid "units sold"
 msgstr ""
 
 #. translators: %s: metric name, e.g. "revenue".
-#: includes/anomalies.php:484
+#: includes/anomalies.php:485
 msgid "Whole store: %s"
 msgstr ""
 
 #. translators: 1: category name, 2: metric name.
-#: includes/anomalies.php:489
+#: includes/anomalies.php:490
 msgid "Category \"%1$s\": %2$s"
 msgstr ""
 
 #. translators: 1: product name, 2: metric name.
-#: includes/anomalies.php:492
+#: includes/anomalies.php:493
 msgid "\"%1$s\": %2$s"
 msgstr ""
 
 #. translators: 1: percentage, 2: usual value per day, 3: actual value per day.
-#: includes/anomalies.php:509
+#: includes/anomalies.php:510
 msgid "%1$d%% lower than usual for those weekdays (usually about %2$s a day, this time about %3$s)."
 msgstr ""
 
 #. translators: 1: percentage, 2: usual value per day, 3: actual value per day.
-#: includes/anomalies.php:512
+#: includes/anomalies.php:513
 msgid "%1$d%% higher than usual for those weekdays (usually about %2$s a day, this time about %3$s)."
 msgstr ""
 
 #. translators: 1: first day, 2: last day, 3: number of days.
-#: includes/anomalies.php:527
+#: includes/anomalies.php:528
 msgid "%1$s – %2$s (%3$d days)"
 msgstr ""
 
-#: includes/anomalies.php:540
+#: includes/anomalies.php:541
 msgid "No changes were recorded on the site around then. The reason may be outside the site: ads, email campaigns, a supplier, the season, a competitor."
 msgstr ""
 
 #. translators: %d: number of changes.
-#: includes/anomalies.php:550
+#: includes/anomalies.php:551
 msgid "%d change to this same item was recorded around then."
 msgid_plural "%d changes to this same item were recorded around then."
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of changes.
-#: includes/anomalies.php:553
+#: includes/anomalies.php:554
 msgid "%d change on the site was recorded around then."
 msgid_plural "%d changes on the site were recorded around then."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/anomalies.php:555
+#: includes/anomalies.php:556
 msgid "They happened at the same time; that alone does not show they caused it."
 msgstr ""
 
@@ -287,148 +332,489 @@ msgstr ""
 msgid "Something changed on the site that day (number of changes). Hover a day for details."
 msgstr ""
 
+#: includes/day-page.php:22
+msgid "Items sold"
+msgstr ""
+
+#: includes/day-page.php:209
+msgid "← StoreWhy dashboard"
+msgstr ""
+
+#. translators: %s: date, e.g. "Wednesday, 3 December 2026".
+#: includes/day-page.php:213
+msgid "What happened on %s?"
+msgstr ""
+
+#: includes/day-page.php:218
+msgid "Other days"
+msgstr ""
+
+#: includes/day-page.php:219
+msgid "← Previous day"
+msgstr ""
+
+#: includes/day-page.php:221
+msgid "Next day →"
+msgstr ""
+
+#: includes/day-page.php:225
+msgid "Go to"
+msgstr ""
+
+#: includes/day-page.php:227
+msgid "Show"
+msgstr ""
+
+#: includes/day-page.php:232
+msgid "Today is not over yet, so its numbers are still growing."
+msgstr ""
+
+#: includes/day-page.php:235
+msgid "The numbers"
+msgstr ""
+
+#. translators: %s: weekday, e.g. "Wednesday".
+#: includes/day-page.php:239
+msgid "Compared with the usual %s: the median of the same weekday over the four weeks before."
+msgstr ""
+
+#: includes/day-page.php:251
+msgid "Not enough history to compare yet."
+msgstr ""
+
+#. translators: %s: usual value.
+#: includes/day-page.php:254
+msgid "Usually about %s"
+msgstr ""
+
+#. translators: %d: percentage.
+#: includes/day-page.php:265
+msgid "▲ %d%% above usual"
+msgstr ""
+
+#. translators: %d: percentage.
+#: includes/day-page.php:267
+msgid "▼ %d%% below usual"
+msgstr ""
+
+#: includes/day-page.php:272
+msgid "Within the usual range"
+msgstr ""
+
+#. translators: %s: where views come from, e.g. "Burst Statistics".
+#: includes/day-page.php:280
+msgid "Product views from: %s."
+msgstr ""
+
+#: includes/day-page.php:284
+msgid "What changed on the site"
+msgstr ""
+
+#: includes/day-page.php:288
+msgid "Nothing recorded that day."
+msgstr ""
+
+#: includes/day-page.php:293
+msgid "The day before"
+msgstr ""
+
+#. translators: %d: number of days.
+#: includes/day-page.php:293
+msgid "The %d days before"
+msgstr ""
+
+#: includes/day-page.php:299
+msgid "Nothing recorded."
+msgstr ""
+
+#: includes/day-page.php:302
+msgid "A change listed here happened at the same time; whether it caused anything is for you to judge."
+msgstr ""
+
+#: includes/day-page.php:306
+msgid "Best sellers that day"
+msgstr ""
+
+#: includes/day-page.php:331
+msgid "No product was viewed or sold that day."
+msgstr ""
+
+#: includes/day-page.php:355
+msgid "Note added."
+msgstr ""
+
+#: includes/day-page.php:356
+msgid "Note deleted."
+msgstr ""
+
+#: includes/day-page.php:357
+msgid "Notes are for days that have started. Add it on the day."
+msgstr ""
+
+#: includes/day-page.php:358
+msgid "The note could not be saved. Write a few words and pick a valid day."
+msgstr ""
+
 #. translators: %s: plugin file.
-#: includes/describe.php:35
+#: includes/describe.php:39
 msgid "Plugin activated: %s"
 msgstr ""
 
 #. translators: %s: plugin file.
-#: includes/describe.php:38
+#: includes/describe.php:42
 msgid "Plugin deactivated: %s"
 msgstr ""
 
 #. translators: %s: plugin file.
-#: includes/describe.php:41
+#: includes/describe.php:45
 msgid "Plugin updated: %s"
 msgstr ""
 
 #. translators: %s: theme slug.
-#: includes/describe.php:44
+#: includes/describe.php:48
 msgid "Theme updated: %s"
 msgstr ""
 
 #. translators: 1: old theme, 2: new theme.
-#: includes/describe.php:47
+#: includes/describe.php:51
 msgid "Theme switched from \"%1$s\" to \"%2$s\""
 msgstr ""
 
 #. translators: %s: WordPress version.
-#: includes/describe.php:50
+#: includes/describe.php:54
 msgid "WordPress updated to %s"
 msgstr ""
 
 #. translators: %s: page title.
-#: includes/describe.php:53
+#: includes/describe.php:57
 msgid "Page published: \"%s\""
 msgstr ""
 
 #. translators: %s: page title.
-#: includes/describe.php:56
+#: includes/describe.php:60
 msgid "Page taken offline: \"%s\""
 msgstr ""
 
+#. translators: 1: old permalink structure, 2: new permalink structure.
+#: includes/describe.php:63
+msgid "Permalink structure changed: %1$s → %2$s"
+msgstr ""
+
+#. translators: 1: old address, 2: new address.
+#: includes/describe.php:66
+msgid "Site address changed: %1$s → %2$s"
+msgstr ""
+
+#. translators: 1: old address, 2: new address.
+#: includes/describe.php:66
+msgid "WordPress address changed: %1$s → %2$s"
+msgstr ""
+
+#: includes/describe.php:68
+msgid "Anyone can now register an account"
+msgstr ""
+
+#: includes/describe.php:68
+msgid "Account registration closed"
+msgstr ""
+
+#. translators: 1: old role, 2: new role.
+#: includes/describe.php:71
+msgid "Default role for new users changed: %1$s → %2$s"
+msgstr ""
+
+#. translators: %s: user ID like #12.
+#: includes/describe.php:74
+msgid "New administrator: user %s"
+msgstr ""
+
+#. translators: 1: user ID like #12, 2: old roles, 3: new role.
+#: includes/describe.php:77
+msgid "Role of user %1$s changed: %2$s → %3$s"
+msgstr ""
+
+#. translators: %s: menu name.
+#: includes/describe.php:80
+msgid "Menu created: \"%s\""
+msgstr ""
+
+#. translators: %s: menu name.
+#: includes/describe.php:83
+msgid "Menu changed: \"%s\""
+msgstr ""
+
+#. translators: %s: menu name.
+#: includes/describe.php:86
+msgid "Menu deleted: \"%s\""
+msgstr ""
+
+#. translators: %s: navigation menu name.
+#: includes/describe.php:89
+msgid "Navigation changed: \"%s\""
+msgstr ""
+
+#. translators: %s: template part name, e.g. Header.
+#: includes/describe.php:92
+msgid "Template part changed: \"%s\""
+msgstr ""
+
+#. translators: %s: template name.
+#: includes/describe.php:95
+msgid "Template changed: \"%s\""
+msgstr ""
+
+#. translators: %s: template or template part name.
+#: includes/describe.php:98
+msgid "Template returned to the theme's version: \"%s\""
+msgstr ""
+
 #. translators: %s: product name.
-#: includes/describe.php:60
+#: includes/describe.php:102
 msgid "Product published: \"%s\""
 msgstr ""
 
 #. translators: %s: product name.
-#: includes/describe.php:63
+#: includes/describe.php:105
 msgid "Product taken offline: \"%s\""
 msgstr ""
 
 #. translators: 1: product name, 2: old price, 3: new price.
-#: includes/describe.php:66
+#: includes/describe.php:108
 msgid "Price of \"%1$s\" changed: %2$s → %3$s"
 msgstr ""
 
 #. translators: 1: product name, 2: old sale price, 3: new sale price.
-#: includes/describe.php:69
+#: includes/describe.php:111
 msgid "Sale price of \"%1$s\" changed: %2$s → %3$s"
 msgstr ""
 
 #. translators: 1: product name, 2: old status, 3: new status.
-#: includes/describe.php:72
+#: includes/describe.php:114
 msgid "Stock status of \"%1$s\": %2$s → %3$s"
 msgstr ""
 
+#. translators: %s: coupon code.
+#: includes/describe.php:118
+msgid "Coupon published: \"%s\""
+msgstr ""
+
+#. translators: %s: coupon code.
+#: includes/describe.php:121
+msgid "Coupon taken offline: \"%s\""
+msgstr ""
+
+#. translators: %s: coupon code.
+#: includes/describe.php:124
+msgid "Coupon expired: \"%s\""
+msgstr ""
+
+#. translators: %s: shipping zone name.
+#: includes/describe.php:127
+msgid "Shipping zone saved: \"%s\""
+msgstr ""
+
+#. translators: %s: shipping zone ID like #3.
+#: includes/describe.php:130
+msgid "Shipping zone %s deleted"
+msgstr ""
+
+#. translators: 1: shipping method, 2: shipping zone name.
+#: includes/describe.php:133
+msgid "Shipping method %1$s added to \"%2$s\""
+msgstr ""
+
+#. translators: 1: shipping method, 2: shipping zone name.
+#: includes/describe.php:136
+msgid "Shipping method %1$s removed from \"%2$s\""
+msgstr ""
+
+#. translators: 1: shipping method, 2: shipping zone name.
+#: includes/describe.php:139
+msgid "Shipping method %1$s switched on in \"%2$s\""
+msgstr ""
+
+#. translators: 1: shipping method, 2: shipping zone name.
+#: includes/describe.php:142
+msgid "Shipping method %1$s switched off in \"%2$s\""
+msgstr ""
+
+#. translators: 1: shipping method, 2: shipping zone name, 3: list of setting names.
+#: includes/describe.php:145
+msgid "Shipping method %1$s in \"%2$s\" changed (%3$s)"
+msgstr ""
+
+#. translators: %s: payment method name.
+#: includes/describe.php:148
+msgid "Payment method switched on: %s"
+msgstr ""
+
+#. translators: %s: payment method name.
+#: includes/describe.php:151
+msgid "Payment method switched off: %s"
+msgstr ""
+
+#: includes/describe.php:153
+msgid "Taxes switched on"
+msgstr ""
+
+#: includes/describe.php:153
+msgid "Taxes switched off"
+msgstr ""
+
+#: includes/describe.php:155
+msgid "Prices are now entered including tax"
+msgstr ""
+
+#: includes/describe.php:155
+msgid "Prices are now entered excluding tax"
+msgstr ""
+
+#. translators: %s: tax rate, e.g. DE 19% "VAT".
+#: includes/describe.php:163
+msgid "Tax rate added: %s"
+msgstr ""
+
+#. translators: %s: tax rate ID like #4.
+#: includes/describe.php:167
+msgid "Tax rate deleted: %s"
+msgstr ""
+
+#. translators: %s: tax rate, e.g. DE 19% "VAT".
+#: includes/describe.php:170
+msgid "Tax rate changed: %s"
+msgstr ""
+
 #. translators: %s: bar title.
-#: includes/describe.php:76
+#: includes/describe.php:174
 msgid "Heralda bar turned on: \"%s\""
 msgstr ""
 
 #. translators: %s: bar title.
-#: includes/describe.php:79
+#: includes/describe.php:177
 msgid "Heralda bar turned off: \"%s\""
 msgstr ""
 
 #. translators: %s: bar title.
-#: includes/describe.php:82
+#: includes/describe.php:180
 msgid "Heralda bar schedule changed: \"%s\""
 msgstr ""
 
 #. translators: %s: bar title.
-#: includes/describe.php:85
+#: includes/describe.php:183
 msgid "Heralda bar pages changed: \"%s\""
 msgstr ""
 
 #. translators: %s: bar title.
-#: includes/describe.php:88
+#: includes/describe.php:186
 msgid "Heralda bar button changed: \"%s\""
 msgstr ""
 
 #. translators: 1: block name, 2: page title.
-#: includes/describe.php:92
+#: includes/describe.php:190
 msgid "ProofBlocks %1$s added on \"%2$s\""
 msgstr ""
 
 #. translators: 1: block name, 2: page title.
-#: includes/describe.php:95
+#: includes/describe.php:193
 msgid "ProofBlocks %1$s removed from \"%2$s\""
 msgstr ""
 
+#. translators: %s: list of other setting names.
+#: includes/describe.php:200
+msgid "Watermarks switched on"
+msgstr ""
+
+#. translators: %s: list of other setting names.
+#: includes/describe.php:200
+msgid "Watermarks switched on (also changed: %s)"
+msgstr ""
+
+#. translators: %s: list of other setting names.
+#: includes/describe.php:204
+msgid "Watermarks switched off"
+msgstr ""
+
+#. translators: %s: list of other setting names.
+#: includes/describe.php:204
+msgid "Watermarks switched off (also changed: %s)"
+msgstr ""
+
 #. translators: %s: list of setting names.
-#: includes/describe.php:100
+#: includes/describe.php:207
 msgid "Watermark settings changed (%s)"
 msgstr ""
 
+#. translators: %s: note text written by a store manager.
+#: includes/describe.php:211
+msgid "Note: %s"
+msgstr ""
+
 #. translators: 1: ability name, 2: object.
-#: includes/describe.php:104
+#: includes/describe.php:215
 msgid "AI agent change via %1$s on %2$s"
 msgstr ""
 
 #. translators: 1: ability name, 2: object.
-#: includes/describe.php:108
+#: includes/describe.php:219
 msgid "AI agent asked to run %1$s on %2$s (waiting for approval)"
 msgstr ""
 
 #. translators: 1: ability name, 2: object.
-#: includes/describe.php:112
+#: includes/describe.php:223
 msgid "AI agent request rejected: %1$s on %2$s"
 msgstr ""
 
 #. translators: 1: ability name, 2: object.
-#: includes/describe.php:116
+#: includes/describe.php:227
 msgid "Approved AI agent request failed to run: %1$s on %2$s"
 msgstr ""
 
 #. translators: 1: source, 2: event name.
-#: includes/describe.php:120
+#: includes/describe.php:231
 msgid "%1$s: %2$s"
 msgstr ""
 
-#: includes/describe.php:137
+#: includes/describe.php:248
 msgid "Banner"
 msgstr ""
 
-#: includes/describe.php:138
+#: includes/describe.php:249
 msgid "Counter"
 msgstr ""
 
-#: includes/describe.php:139
+#: includes/describe.php:250
 msgid "Pricing Table"
 msgstr ""
 
-#: storewhy.php:58
+#: includes/notes.php:94
+msgid "Notes"
+msgstr ""
+
+#: includes/notes.php:95
+msgid "Write down what happened off the site, such as a newsletter, an ad campaign or a late delivery. Notes appear next to your numbers here and in the change timeline of Sitekeel, if you use it. Please don't put customer details in notes."
+msgstr ""
+
+#: includes/notes.php:106
+msgid "What happened"
+msgstr ""
+
+#: includes/notes.php:107
+msgid "e.g. Newsletter sent to 2,000 subscribers"
+msgstr ""
+
+#: includes/notes.php:108
+msgid "Add note"
+msgstr ""
+
+#: includes/notes.php:125
+msgid "Delete"
+msgstr ""
+
+#. translators: %s: note text.
+#: includes/notes.php:129
+msgid "note \"%s\""
+msgstr ""
+
+#: storewhy.php:61
 msgid "Dashboard"
 msgstr ""

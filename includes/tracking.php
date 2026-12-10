@@ -31,6 +31,10 @@ function stwy_enqueue_view_beacon() {
 	if ( ! function_exists( 'is_product' ) || ! is_product() || current_user_can( 'edit_products' ) || ! stwy_get_settings()['track_views'] ) {
 		return;
 	}
+	// Views come from the analytics plugin already on the site; no second script.
+	if ( 'own' !== stwy_active_view_source() ) {
+		return;
+	}
 
 	wp_enqueue_script( 'stwy-view', STWY_PLUGIN_URL . 'assets/js/view-beacon.js', array(), STWY_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	wp_localize_script(
@@ -80,6 +84,7 @@ function stwy_rest_view( WP_REST_Request $request ) {
 	$agent      = (string) $request->get_header( 'user_agent' );
 
 	if ( stwy_get_settings()['track_views']
+		&& 'own' === stwy_active_view_source()
 		&& ! stwy_is_bot( $agent )
 		&& stwy_is_same_site( $request )
 		&& 'product' === get_post_type( $product_id )
