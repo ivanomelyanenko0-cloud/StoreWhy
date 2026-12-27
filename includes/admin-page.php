@@ -136,12 +136,19 @@ function stwy_render_store_episodes() {
 						echo '<p class="stwy-also">' . esc_html( sprintf( __( 'Also: %1$s %2$s', 'storewhy' ), stwy_episode_subject( $child ), sprintf( '%s%d%%', $child['change'] < 0 ? '−' : '+', (int) round( abs( $child['change'] ) * 100 ) ) ) ) . '</p>';
 					}
 					?>
+					<?php $source_text = stwy_episode_source_text( $episode ); ?>
+					<?php if ( '' !== $source_text ) : ?>
+						<p class="stwy-episode-source"><?php echo esc_html( $source_text ); ?></p>
+					<?php endif; ?>
 					<p class="stwy-nearby"><?php echo esc_html( stwy_episode_nearby_text( $episode, $changes ) ); ?></p>
 					<p class="stwy-open-day"><a href="<?php echo esc_url( stwy_day_url( $episode['start'] ) ); ?>"><?php echo esc_html( sprintf( /* translators: %s: date. */ __( 'What happened on %s? →', 'storewhy' ), wp_date( 'j M', strtotime( $episode['start'] . ' 12:00:00' ) ) ) ); ?></a></p>
 					<?php if ( $changes ) : ?>
 						<ul>
 							<?php foreach ( $changes as $change ) : ?>
-								<li><?php echo esc_html( wp_date( 'j M, ' . get_option( 'time_format' ), strtotime( $change['occurred_at'] . ' UTC' ) ) . ' — ' . stwy_describe_event( $change ) ); ?></li>
+								<li>
+									<?php echo esc_html( wp_date( 'j M, ' . get_option( 'time_format' ), strtotime( $change['occurred_at'] . ' UTC' ) ) . ' — ' . stwy_describe_event( $change ) ); ?>
+									<?php do_action( 'stwy_event_after', $change ); // Documented in day-page.php. ?>
+								</li>
 							<?php endforeach; ?>
 						</ul>
 					<?php endif; ?>
@@ -232,6 +239,10 @@ function stwy_render_admin_page() {
 		<?php stwy_render_charts( $store, $events ); ?>
 
 		<?php stwy_render_store_episodes(); ?>
+
+		<?php stwy_render_sources(); ?>
+
+		<h2><?php esc_html_e( 'Day by day', 'storewhy' ); ?></h2>
 
 		<table class="widefat striped stwy-days">
 			<thead>

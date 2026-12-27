@@ -263,3 +263,39 @@
 	font-weight: 600;
 	margin-bottom: 4px;
 }
+
+/* Where buyers came from (includes/sources.php). */
+.stwy-sources {
+	--stwy-series: #2a78d6;
+	max-width: 1100px;
+}
+
+.stwy-sources th.num,
+.stwy-sources td.num {
+	text-align: right;
+	white-space: nowrap;
+}
+
+.stwy-sources tbody th {
+	font-weight: 600;
+	text-align: left;
+}
+
+.stwy-sources tbody th .stwy-muted {
+	font-weight: 400;
+	color: #646970;
+}
+
+.stwy-source-bars {
+	display: block;
+}
+
+/* Wide tables scroll inside the page on small screens. */
+@media (max-width: 782px) {
+	.stwy-sources,
+	.stwy-days,
+	.stwy-top {
+		display: block;
+		overflow-x: auto;
+	}
+}

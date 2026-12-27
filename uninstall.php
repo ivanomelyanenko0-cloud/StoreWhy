@@ -18,7 +18,9 @@ function stwy_uninstall_site() {
 
 	// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- dropping this plugin's own tables on uninstall.
 	$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}stwy_daily" );
+	$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}stwy_sources" );
 	delete_option( 'stwy_db_version' );
+	delete_option( 'stwy_sources_backfilled' );
 	delete_option( 'stwy_settings' );
 	delete_option( 'stwy_backfilled' );
 	$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s", $wpdb->esc_like( '_transient_stwy_ep_' ) . '%', $wpdb->esc_like( '_transient_timeout_stwy_ep_' ) . '%' ) );

@@ -183,7 +183,15 @@ function stwy_day_url( $day ) {
 function stwy_render_event_list( array $events ) {
 	echo '<ul class="stwy-event-list">';
 	foreach ( $events as $event ) {
-		echo '<li><span class="stwy-event-when">' . esc_html( get_date_from_gmt( $event['occurred_at'], 'D ' . get_option( 'time_format' ) ) ) . '</span> ' . esc_html( stwy_describe_event( $event ) ) . '</li>';
+		echo '<li><span class="stwy-event-when">' . esc_html( get_date_from_gmt( $event['occurred_at'], 'D ' . get_option( 'time_format' ) ) ) . '</span> ' . esc_html( stwy_describe_event( $event ) );
+		/**
+		 * Fires after the text of a change, in the list on the day page and on
+		 * the episode cards (StoreWhy Pro adds "Put it back" here).
+		 *
+		 * @param array $event Journal row.
+		 */
+		do_action( 'stwy_event_after', $event );
+		echo '</li>';
 	}
 	echo '</ul>';
 }
@@ -280,6 +288,8 @@ function stwy_render_day_page( $day ) {
 			echo esc_html( sprintf( __( 'Product views from: %s.', 'storewhy' ), stwy_view_source_label( stwy_active_view_source() ) ) );
 			?>
 		</p>
+
+		<?php stwy_render_day_sources( $day ); ?>
 
 		<h2><?php esc_html_e( 'What changed on the site', 'storewhy' ); ?></h2>
 		<?php if ( $events ) : ?>

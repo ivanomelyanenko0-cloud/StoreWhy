@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'STWY_DB_VERSION', 1 );
+define( 'STWY_DB_VERSION', 2 );
 
 /**
  * @return string Table name.
@@ -21,7 +21,7 @@ function stwy_table() {
 }
 
 /**
- * Creates or upgrades the table when behind.
+ * Creates or upgrades the tables when behind.
  */
 function stwy_maybe_install() {
 	if ( (int) get_option( 'stwy_db_version', 0 ) >= STWY_DB_VERSION ) {
@@ -45,6 +45,18 @@ function stwy_maybe_install() {
 			views int(10) unsigned NOT NULL DEFAULT 0,
 			PRIMARY KEY  (day, product_id),
 			KEY product_id (product_id)
+		) {$charset};"
+	);
+
+	$sources = stwy_sources_table();
+	dbDelta(
+		"CREATE TABLE {$sources} (
+			day date NOT NULL,
+			channel varchar(20) NOT NULL,
+			source varchar(60) NOT NULL DEFAULT '',
+			orders int(10) unsigned NOT NULL DEFAULT 0,
+			revenue decimal(19,4) NOT NULL DEFAULT 0,
+			PRIMARY KEY  (day, channel, source)
 		) {$charset};"
 	);
 
@@ -87,10 +99,11 @@ function stwy_bump( $product_id, $column ) {
  * views from StoreWhy's own counter, are live counters and are left
  * untouched.
  *
- * @param string $day 'Y-m-d' in site time.
+ * @param string $day          'Y-m-d' in site time.
+ * @param bool   $sources_only Count only where buyers came from (sources.php).
  * @return bool False on a bad date or missing WooCommerce.
  */
-function stwy_collect_day( $day ) {
+function stwy_collect_day( $day, $sources_only = false ) {
 	$tz    = wp_timezone();
 	$start = DateTimeImmutable::createFromFormat( '!Y-m-d', (string) $day, $tz );
 	if ( ! $start || ! function_exists( 'wc_get_orders' ) || (int) get_option( 'stwy_db_version', 0 ) < 1 ) {
@@ -111,6 +124,7 @@ function stwy_collect_day( $day ) {
 		'revenue' => 0.0,
 	);
 	$products = array();
+	$sources  = array();
 	$page     = 1;
 
 	do {
@@ -126,8 +140,19 @@ function stwy_collect_day( $day ) {
 		);
 
 		foreach ( $orders as $order ) {
+			$net = (float) $order->get_total() - (float) $order->get_total_refunded();
 			++$store['orders'];
-			$store['revenue'] += (float) $order->get_total() - (float) $order->get_total_refunded();
+			$store['revenue'] += $net;
+
+			list( $channel, $source ) = stwy_order_source( $order );
+			if ( ! isset( $sources[ $channel ][ $source ] ) ) {
+				$sources[ $channel ][ $source ] = array( 0, 0.0 );
+			}
+			++$sources[ $channel ][ $source ][0];
+			$sources[ $channel ][ $source ][1] += $net;
+			if ( $sources_only ) {
+				continue;
+			}
 
 			$seen = array();
 			foreach ( $order->get_items() as $item ) {
@@ -162,6 +187,13 @@ function stwy_collect_day( $day ) {
 	global $wpdb;
 	$table = stwy_table();
 	$date  = $start->format( 'Y-m-d' );
+
+	if ( (int) get_option( 'stwy_db_version', 0 ) >= 2 ) {
+		stwy_save_sources( $date, $sources );
+	}
+	if ( $sources_only ) {
+		return true;
+	}
 
 	// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter -- aggregate table; multi-row values go through the placeholders built below.
 	$wpdb->query( $wpdb->prepare( 'UPDATE %i SET orders = 0, units = 0, revenue = 0 WHERE day = %s', $table, $date ) );

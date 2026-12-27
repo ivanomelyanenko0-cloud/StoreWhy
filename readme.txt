@@ -3,7 +3,7 @@ Contributors: lukystile
 Tags: woocommerce analytics, sales report, woocommerce reports, product views, analytics
 Requires at least: 6.3
 Tested up to: 7.2
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -16,6 +16,7 @@ Most reports tell you *what* happened: sales went down on Tuesday. **StoreWhy**,
 
 * **What stood out.** StoreWhy spots the days when the whole store was well above or below its usual level, for revenue and for product views, and lists what changed on the site around them. Each day is compared with the median of the same weekday over the four weeks before it, so a quiet Sunday is not flagged for being a Sunday, and days with very few orders are not judged at all, so two orders instead of four is not called a 50% drop. Consecutive unusual days are grouped into one episode.
 * **What happened on this day?** Open any day to see its revenue, orders, product views and add-to-cart next to the usual level for that weekday, the changes recorded on the site that day and in the days before it, your notes, and the day's best sellers.
+* **Where buyers came from.** Revenue and orders by source (search engines, direct, email, ads, social networks, AI assistants, other websites) for the last 30 days against the 30 before, from the order attribution WooCommerce already records. When most of a drop is in one source, StoreWhy says so, because then the reason is more likely in your traffic than on your site.
 * **Notes for what happened off the site.** A newsletter, an ad campaign, a supplier delay: write it down for the day it happened and it appears next to your numbers and in the change timeline. If you use Sitekeel, it shows your notes too.
 * **Two simple charts** for the last 30 days: revenue and product views per day, with a marker on every day something changed on the site.
 * **Day-by-day table** with orders, revenue, product views, add-to-cart, and the list of changes for that day.
@@ -29,6 +30,8 @@ Most reports tell you *what* happened: sales went down on Tuesday. **StoreWhy**,
 Product views are counted by a tiny script on the product page, so page caching does not hide them. The request carries only the product ID: no cookies, no IP addresses, nothing stored about the visitor. Bots, requests from other sites and bursts of repeated requests are ignored, and store staff are not counted. You can switch view counting off at any time.
 
 If you already use **Burst Statistics** or **Independent Analytics**, StoreWhy can read product views from their tables instead, so you see the same numbers in both places and get view history from before StoreWhy was installed. Its own counter then stays off. You can switch back in the settings.
+
+Where buyers came from is added up per day from what WooCommerce saved on the orders: a source name such as "google" or "newsletter", a number of orders and a sum. StoreWhy adds no tracking of its own for this.
 
 The change timeline stores IDs, types and before/after values of settings only - never customer names, emails, addresses or order contents.
 
@@ -71,6 +74,10 @@ Anything that happened off the site and could move your numbers: a newsletter, a
 
 From your WooCommerce orders with a paid or on-hold status, minus refunds, grouped by the day the order was placed in your site's time zone.
 
+= Where does "Where buyers came from" come from? =
+
+From WooCommerce's own order attribution (WooCommerce 8.5 or later, under **WooCommerce → Settings → Advanced → Features**). It notes how the buyer reached your shop on the visit in which they ordered. Orders without it, such as older or imported ones, are listed as "Not recorded". Developers can sort orders into other channels with the `stwy_order_channel` filter.
+
 = Does it support High-Performance Order Storage (HPOS)? =
 
 Yes.
@@ -94,6 +101,13 @@ StoreWhy's daily numbers are removed. The change timeline is shared with other C
 3. Top products with the views-to-purchase rate, and settings.
 
 == Changelog ==
+
+= 1.3.0 =
+* New: "Where buyers came from" on the dashboard. Revenue and orders by source for the last 30 days against the 30 before, with revenue per day for each source, taken from WooCommerce's order attribution. No tracking is added.
+* New: the page of a day shows each source next to its usual level for that weekday, and an unusual revenue day says when most of the difference is in one source.
+* Changed: wide tables scroll inside the page on phones.
+* For developers: the `stwy_order_channel` filter and the `stwy_event_after` action.
+* The last 60 days are counted by source in the background after the update.
 
 = 1.2.0 =
 * New: "What happened on this day?" page. Open any day from the table, the episode cards or the date picker to see its numbers next to the usual level for that weekday, the changes on the site that day and in the days before it, your notes and the day's best sellers.

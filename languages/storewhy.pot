@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: StoreWhy – Sales Analytics & Change Timeline for WooCommerce 1.2.0\n"
+"Project-Id-Version: StoreWhy – Sales Analytics & Change Timeline for WooCommerce 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/storewhy\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-10T21:59:32+00:00\n"
+"POT-Creation-Date: 2026-12-27T14:23:19+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.7.1\n"
 "X-Domain: storewhy\n"
@@ -36,13 +36,14 @@ msgstr ""
 
 #: includes/admin-page.php:19
 #: includes/admin-page.php:20
-#: includes/admin-page.php:198
+#: includes/admin-page.php:205
 msgid "StoreWhy"
 msgstr ""
 
 #: includes/admin-page.php:44
 #: includes/admin-page.php:59
 #: includes/notes.php:29
+#: includes/sources.php:594
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -81,154 +82,162 @@ msgid "Also: %1$s %2$s"
 msgstr ""
 
 #. translators: %s: date.
-#: includes/admin-page.php:140
+#: includes/admin-page.php:144
 msgid "What happened on %s? →"
 msgstr ""
 
-#: includes/admin-page.php:199
+#: includes/admin-page.php:206
 msgid "Your store, day by day, next to what changed on the site. Views and add-to-cart are counted anonymously: no cookies, no personal data."
 msgstr ""
 
 #. translators: %d: number of days queued.
-#: includes/admin-page.php:205
+#: includes/admin-page.php:212
 msgid "%d day queued for rebuilding. Numbers appear within a few minutes."
 msgid_plural "%d days queued for rebuilding. Numbers appear within a few minutes."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin-page.php:211
+#: includes/admin-page.php:218
 msgid "Settings saved."
 msgstr ""
 
-#: includes/admin-page.php:217
+#: includes/admin-page.php:224
 msgid "What happened on"
 msgstr ""
 
-#: includes/admin-page.php:219
+#: includes/admin-page.php:226
 msgid "Show the day"
 msgstr ""
 
-#: includes/admin-page.php:223
+#: includes/admin-page.php:230
 msgid "StoreWhy is filling in the last 30 days from your orders in the background. Numbers appear here within a few minutes; product views start counting from today."
 msgstr ""
 
-#: includes/admin-page.php:226
+#: includes/admin-page.php:233
 msgid "Last 30 days"
 msgstr ""
 
-#: includes/admin-page.php:228
+#: includes/admin-page.php:235
 msgid "Open Insights: what stood out, by product and category, over up to 12 months →"
 msgstr ""
 
-#: includes/admin-page.php:230
+#: includes/admin-page.php:237
 msgid "StoreWhy Pro looks for unusual days in each product and category too, and can explain an episode in plain words from the facts."
 msgstr ""
 
-#: includes/admin-page.php:239
+#: includes/admin-page.php:245
+msgid "Day by day"
+msgstr ""
+
+#: includes/admin-page.php:250
 #: includes/notes.php:103
 msgid "Day"
 msgstr ""
 
-#: includes/admin-page.php:240
+#: includes/admin-page.php:251
 #: includes/day-page.php:21
+#: includes/sources.php:491
+#: includes/sources.php:563
 msgid "Orders"
 msgstr ""
 
-#: includes/admin-page.php:241
-#: includes/admin-page.php:293
+#: includes/admin-page.php:252
+#: includes/admin-page.php:304
 #: includes/day-page.php:20
-#: includes/day-page.php:315
+#: includes/day-page.php:325
+#: includes/sources.php:492
+#: includes/sources.php:564
 msgid "Revenue"
 msgstr ""
 
-#: includes/admin-page.php:242
-#: includes/admin-page.php:323
+#: includes/admin-page.php:253
+#: includes/admin-page.php:334
 #: includes/day-page.php:23
 msgid "Product views"
 msgstr ""
 
-#: includes/admin-page.php:243
-#: includes/admin-page.php:291
+#: includes/admin-page.php:254
+#: includes/admin-page.php:302
 #: includes/day-page.php:24
-#: includes/day-page.php:313
+#: includes/day-page.php:323
 msgid "Add to cart"
 msgstr ""
 
-#: includes/admin-page.php:244
+#: includes/admin-page.php:255
 msgid "What changed that day"
 msgstr ""
 
 #. translators: %d: number of changes.
-#: includes/admin-page.php:262
+#: includes/admin-page.php:273
 msgid "%d change"
 msgid_plural "%d changes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin-page.php:282
+#: includes/admin-page.php:293
 msgid "Top products, last 30 days"
 msgstr ""
 
-#: includes/admin-page.php:284
+#: includes/admin-page.php:295
 msgid "No product data yet."
 msgstr ""
 
-#: includes/admin-page.php:289
-#: includes/day-page.php:311
+#: includes/admin-page.php:300
+#: includes/day-page.php:321
 msgid "Product"
 msgstr ""
 
-#: includes/admin-page.php:290
-#: includes/day-page.php:312
+#: includes/admin-page.php:301
+#: includes/day-page.php:322
 msgid "Views"
 msgstr ""
 
-#: includes/admin-page.php:292
-#: includes/day-page.php:314
+#: includes/admin-page.php:303
+#: includes/day-page.php:324
 msgid "Units sold"
 msgstr ""
 
-#: includes/admin-page.php:294
+#: includes/admin-page.php:305
 msgid "Views → purchase"
 msgstr ""
 
-#: includes/admin-page.php:316
+#: includes/admin-page.php:327
 msgid "Settings"
 msgstr ""
 
 #. translators: %s: analytics plugin name.
-#: includes/admin-page.php:324
+#: includes/admin-page.php:335
 msgid "From %s (recommended: the same numbers you see there, history included)"
 msgstr ""
 
 #. translators: %s: analytics plugin name.
-#: includes/admin-page.php:326
+#: includes/admin-page.php:337
 msgid "From %s"
 msgstr ""
 
-#: includes/admin-page.php:328
+#: includes/admin-page.php:339
 #: includes/view-sources.php:99
 msgid "StoreWhy's own counter"
 msgstr ""
 
-#: includes/admin-page.php:331
-#: includes/admin-page.php:336
+#: includes/admin-page.php:342
+#: includes/admin-page.php:347
 msgid "Count product page views (anonymous: no cookies, nothing stored about visitors)"
 msgstr ""
 
-#: includes/admin-page.php:337
+#: includes/admin-page.php:348
 msgid "If you use Burst Statistics or Independent Analytics, StoreWhy can take product views from there instead."
 msgstr ""
 
-#: includes/admin-page.php:339
+#: includes/admin-page.php:350
 msgid "Save settings"
 msgstr ""
 
-#: includes/admin-page.php:344
+#: includes/admin-page.php:355
 msgid "Numbers update automatically when orders change. If something looks off, recount the last 30 days from your orders:"
 msgstr ""
 
-#: includes/admin-page.php:345
+#: includes/admin-page.php:356
 msgid "Recount last 30 days"
 msgstr ""
 
@@ -305,6 +314,7 @@ msgid "Product views per week"
 msgstr ""
 
 #: includes/chart.php:82
+#: includes/sources.php:490
 msgid "Revenue per day"
 msgstr ""
 
@@ -336,122 +346,122 @@ msgstr ""
 msgid "Items sold"
 msgstr ""
 
-#: includes/day-page.php:209
+#: includes/day-page.php:217
 msgid "← StoreWhy dashboard"
 msgstr ""
 
 #. translators: %s: date, e.g. "Wednesday, 3 December 2026".
-#: includes/day-page.php:213
+#: includes/day-page.php:221
 msgid "What happened on %s?"
 msgstr ""
 
-#: includes/day-page.php:218
+#: includes/day-page.php:226
 msgid "Other days"
 msgstr ""
 
-#: includes/day-page.php:219
+#: includes/day-page.php:227
 msgid "← Previous day"
 msgstr ""
 
-#: includes/day-page.php:221
+#: includes/day-page.php:229
 msgid "Next day →"
 msgstr ""
 
-#: includes/day-page.php:225
+#: includes/day-page.php:233
 msgid "Go to"
 msgstr ""
 
-#: includes/day-page.php:227
+#: includes/day-page.php:235
 msgid "Show"
 msgstr ""
 
-#: includes/day-page.php:232
+#: includes/day-page.php:240
 msgid "Today is not over yet, so its numbers are still growing."
 msgstr ""
 
-#: includes/day-page.php:235
+#: includes/day-page.php:243
 msgid "The numbers"
 msgstr ""
 
 #. translators: %s: weekday, e.g. "Wednesday".
-#: includes/day-page.php:239
+#: includes/day-page.php:247
 msgid "Compared with the usual %s: the median of the same weekday over the four weeks before."
 msgstr ""
 
-#: includes/day-page.php:251
+#: includes/day-page.php:259
 msgid "Not enough history to compare yet."
 msgstr ""
 
 #. translators: %s: usual value.
-#: includes/day-page.php:254
+#: includes/day-page.php:262
 msgid "Usually about %s"
 msgstr ""
 
 #. translators: %d: percentage.
-#: includes/day-page.php:265
+#: includes/day-page.php:273
 msgid "▲ %d%% above usual"
 msgstr ""
 
 #. translators: %d: percentage.
-#: includes/day-page.php:267
+#: includes/day-page.php:275
 msgid "▼ %d%% below usual"
 msgstr ""
 
-#: includes/day-page.php:272
+#: includes/day-page.php:280
 msgid "Within the usual range"
 msgstr ""
 
 #. translators: %s: where views come from, e.g. "Burst Statistics".
-#: includes/day-page.php:280
+#: includes/day-page.php:288
 msgid "Product views from: %s."
 msgstr ""
 
-#: includes/day-page.php:284
+#: includes/day-page.php:294
 msgid "What changed on the site"
 msgstr ""
 
-#: includes/day-page.php:288
+#: includes/day-page.php:298
 msgid "Nothing recorded that day."
 msgstr ""
 
-#: includes/day-page.php:293
+#: includes/day-page.php:303
 msgid "The day before"
 msgstr ""
 
 #. translators: %d: number of days.
-#: includes/day-page.php:293
+#: includes/day-page.php:303
 msgid "The %d days before"
 msgstr ""
 
-#: includes/day-page.php:299
+#: includes/day-page.php:309
 msgid "Nothing recorded."
 msgstr ""
 
-#: includes/day-page.php:302
+#: includes/day-page.php:312
 msgid "A change listed here happened at the same time; whether it caused anything is for you to judge."
 msgstr ""
 
-#: includes/day-page.php:306
+#: includes/day-page.php:316
 msgid "Best sellers that day"
 msgstr ""
 
-#: includes/day-page.php:331
+#: includes/day-page.php:341
 msgid "No product was viewed or sold that day."
 msgstr ""
 
-#: includes/day-page.php:355
+#: includes/day-page.php:365
 msgid "Note added."
 msgstr ""
 
-#: includes/day-page.php:356
+#: includes/day-page.php:366
 msgid "Note deleted."
 msgstr ""
 
-#: includes/day-page.php:357
+#: includes/day-page.php:367
 msgid "Notes are for days that have started. Add it on the day."
 msgstr ""
 
-#: includes/day-page.php:358
+#: includes/day-page.php:368
 msgid "The note could not be saved. Write a few words and pick a valid day."
 msgstr ""
 
@@ -815,6 +825,135 @@ msgstr ""
 msgid "note \"%s\""
 msgstr ""
 
-#: storewhy.php:61
+#: includes/sources.php:34
+msgid "Search engines"
+msgstr ""
+
+#: includes/sources.php:35
+msgid "Direct"
+msgstr ""
+
+#: includes/sources.php:36
+msgid "Email"
+msgstr ""
+
+#: includes/sources.php:37
+msgid "Ads"
+msgstr ""
+
+#: includes/sources.php:38
+msgid "Social networks"
+msgstr ""
+
+#: includes/sources.php:39
+msgid "AI assistants"
+msgstr ""
+
+#: includes/sources.php:40
+msgid "Other websites"
+msgstr ""
+
+#: includes/sources.php:41
+msgid "Other campaigns"
+msgstr ""
+
+#: includes/sources.php:42
+msgid "Mobile app"
+msgstr ""
+
+#: includes/sources.php:43
+msgid "Entered by staff"
+msgstr ""
+
+#: includes/sources.php:44
+msgid "Not recorded"
+msgstr ""
+
+#: includes/sources.php:361
+msgid "Buyers from several sources moved together, not only one."
+msgstr ""
+
+#. translators: 1: percentage, 2: source, e.g. "Search engines", 3: usual revenue per day, 4: actual revenue per day.
+#: includes/sources.php:365
+msgid "About %1$d%% of the difference is in orders from one source, %2$s: usually about %3$s a day, this time about %4$s."
+msgstr ""
+
+#: includes/sources.php:382
+msgid "new"
+msgstr ""
+
+#: includes/sources.php:404
+msgid "not counted yet"
+msgstr ""
+
+#: includes/sources.php:420
+msgid "Order attribution is off in WooCommerce, so new orders don't say where the buyer came from. You can turn it on under WooCommerce > Settings > Advanced > Features."
+msgstr ""
+
+#: includes/sources.php:472
+#: includes/sources.php:546
+msgid "Where buyers came from"
+msgstr ""
+
+#: includes/sources.php:473
+msgid "Revenue by source over the last 30 days, from the order attribution WooCommerce records at checkout. When a drop is in one source only, look there first: a paused ad, a newsletter that did not go out, a lost search position."
+msgstr ""
+
+#: includes/sources.php:476
+msgid "No orders have been counted by source yet. This runs in the background and takes a few minutes the first time."
+msgstr ""
+
+#: includes/sources.php:489
+#: includes/sources.php:562
+msgid "Source"
+msgstr ""
+
+#: includes/sources.php:493
+msgid "Share"
+msgstr ""
+
+#: includes/sources.php:494
+msgid "30 days before"
+msgstr ""
+
+#: includes/sources.php:495
+msgid "Change"
+msgstr ""
+
+#. translators: 1: source, e.g. "Search engines", 2: highest revenue on one day.
+#: includes/sources.php:510
+msgid "%1$s, revenue per day; highest day %2$s"
+msgstr ""
+
+#. translators: %s: revenue.
+#: includes/sources.php:525
+msgid "All bars share one scale; the tallest is %s."
+msgstr ""
+
+#: includes/sources.php:527
+msgid "The comparison appears once the 30 days before have been counted."
+msgstr ""
+
+#: includes/sources.php:530
+msgid "\"Not recorded\" are orders without attribution: placed before WooCommerce 8.5 or while it was off, imported, or from buyers whose browser blocked it."
+msgstr ""
+
+#: includes/sources.php:548
+msgid "The orders of this day have not been counted by source."
+msgstr ""
+
+#: includes/sources.php:553
+msgid "Count this day and the four weeks before"
+msgstr ""
+
+#: includes/sources.php:556
+msgid "No orders that day."
+msgstr ""
+
+#: includes/sources.php:565
+msgid "Usual for that weekday"
+msgstr ""
+
+#: storewhy.php:62
 msgid "Dashboard"
 msgstr ""
