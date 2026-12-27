@@ -107,6 +107,8 @@ StoreWhy's daily numbers are removed. The change timeline is shared with other C
 * New: the page of a day shows each source next to its usual level for that weekday, and an unusual revenue day says when most of the difference is in one source.
 * Changed: wide tables scroll inside the page on phones.
 * For developers: the `stwy_order_channel` filter and the `stwy_event_after` action.
+* Notes written on a product or page in Sitekeel 1.2 are shown with that product or page.
+* Fix: on a multisite network, a change made to another site in the same request was recorded on the wrong site.
 * The last 60 days are counted by source in the background after the update.
 
 = 1.2.0 =

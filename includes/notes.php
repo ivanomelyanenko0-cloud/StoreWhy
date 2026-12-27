@@ -113,6 +113,9 @@ function stwy_render_notes( array $notes, $default_day, $on_day_page = false ) {
 					<li>
 						<span class="stwy-note-when"><?php echo esc_html( get_date_from_gmt( $note['occurred_at'], get_option( 'date_format' ) ) ); ?></span>
 						<?php echo esc_html( isset( $note['data']['text'] ) ? (string) $note['data']['text'] : '' ); ?>
+						<?php if ( (int) $note['object_id'] && '' !== get_the_title( (int) $note['object_id'] ) ) : // Written on a product or page in Sitekeel. ?>
+							<span class="description">(<?php echo esc_html( get_the_title( (int) $note['object_id'] ) ); ?>)</span>
+						<?php endif; ?>
 						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="stwy-note-delete">
 							<input type="hidden" name="action" value="stwy_note" />
 							<?php wp_nonce_field( 'stwy_note' ); ?>

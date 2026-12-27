@@ -207,6 +207,10 @@ function stwy_describe_event( array $row ) {
 			return sprintf( __( 'Watermark settings changed (%s)', 'storewhy' ), $fields );
 
 		case 'note/added':
+			if ( ! empty( $row['object_id'] ) ) {
+				/* translators: 1: product, page or bar the note is about, 2: note text. */
+				return sprintf( __( 'Note on "%1$s": %2$s', 'storewhy' ), $title, $get( 'text' ) );
+			}
 			/* translators: %s: note text written by a store manager. */
 			return sprintf( __( 'Note: %s', 'storewhy' ), $get( 'text' ) );
 

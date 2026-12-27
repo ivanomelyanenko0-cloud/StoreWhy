@@ -164,11 +164,13 @@ function cljournal_handle_event( $source, $event, $args = array() ) {
 add_action( 'cognitolab_journal_event', 'cljournal_handle_event', 10, 3 );
 
 /**
- * Request-scoped write buffer.
+ * Request-scoped write buffer. On a multisite one request can touch several
+ * sites (creating a site, a network-wide tool), so each row remembers the
+ * site it happened on.
  *
  * @param string|null      $key Dedup key; null returns and clears the buffer.
  * @param array|false|null $row Row to store under $key; false drops the row buffered under $key.
- * @return array Buffered rows when called with no arguments.
+ * @return array Buffered rows by site ID when called with no arguments.
  */
 function cljournal_buffer( $key = null, $row = null ) {
 	static $rows = array();
@@ -180,23 +182,24 @@ function cljournal_buffer( $key = null, $row = null ) {
 		return $out;
 	}
 
+	$site = get_current_blog_id();
 	if ( false === $row ) {
-		unset( $rows[ $key ] );
+		unset( $rows[ $site ][ $key ] );
 		return array();
 	}
 
-	if ( isset( $rows[ $key ] ) ) {
+	if ( isset( $rows[ $site ][ $key ] ) ) {
 		// Keep the first "before" and the latest "after" when an event repeats.
-		$first = $rows[ $key ]['data'];
+		$first = $rows[ $site ][ $key ]['data'];
 		$row['data'] = array_merge( $row['data'], array_intersect_key( $first, array( 'before' => true ) ) );
 
 		// Changed and changed back within one request: nothing changed.
 		if ( isset( $row['data']['before'], $row['data']['after'] ) && $row['data']['before'] === $row['data']['after'] ) {
-			unset( $rows[ $key ] );
+			unset( $rows[ $site ][ $key ] );
 			return array();
 		}
 	}
-	$rows[ $key ] = $row;
+	$rows[ $site ][ $key ] = $row;
 
 	if ( ! $hooked ) {
 		add_action( 'shutdown', 'cljournal_flush', 1 );
@@ -206,10 +209,24 @@ function cljournal_buffer( $key = null, $row = null ) {
 }
 
 /**
- * Writes buffered events in one multi-row INSERT.
+ * Writes buffered events, one multi-row INSERT per site.
  */
 function cljournal_flush() {
-	$rows = cljournal_buffer();
+	foreach ( cljournal_buffer() as $site => $rows ) {
+		if ( get_current_blog_id() === (int) $site ) {
+			cljournal_write( $rows );
+		} elseif ( is_multisite() && get_site( $site ) ) {
+			switch_to_blog( $site );
+			cljournal_write( $rows );
+			restore_current_blog();
+		}
+	}
+}
+
+/**
+ * @param array[] $rows Rows for the current site. Dropped when it has no journal.
+ */
+function cljournal_write( array $rows ) {
 	if ( empty( $rows ) || (int) get_option( 'cljournal_db_version', 0 ) < 1 ) {
 		return;
 	}
@@ -254,6 +271,7 @@ function cljournal_flush() {
  *     @type string $object_type Limit to one object type.
  *     @type int    $object_id   Limit to one object (needs object_type).
  *     @type string[] $events     Limit to 'source/event' pairs.
+ *     @type array[] $search      Search words, all of which have to match; see cljournal_search_sql().
  *     @type int    $limit       Default 100, max 500.
  *     @type int    $offset      Default 0.
  * }
@@ -301,6 +319,12 @@ function cljournal_query( $args = array() ) {
 		}
 	}
 
+	foreach ( isset( $args['search'] ) && is_array( $args['search'] ) ? array_slice( $args['search'], 0, 6 ) : array() as $word ) {
+		list( $sql, $sql_vals ) = cljournal_search_sql( (array) $word );
+		$where[]                = $sql;
+		$vals                   = array_merge( $vals, $sql_vals );
+	}
+
 	$vals[] = min( 500, max( 1, (int) $args['limit'] ) );
 	$vals[] = max( 0, (int) $args['offset'] );
 
@@ -322,14 +346,76 @@ function cljournal_query( $args = array() ) {
 }
 
 /**
+ * One search word as SQL. The journal stores machine names and IDs, so the
+ * caller, which knows the wording and the titles, says what else a word
+ * stands for.
+ *
+ * @param array $word {
+ *     @type string   $text    The word, looked up in the details of an event.
+ *     @type string[] $events  'source/event' pairs whose description contains the word.
+ *     @type array    $objects Object type => IDs whose title contains the word.
+ * }
+ * @return array{0: string, 1: array} Condition with placeholders and its values.
+ */
+function cljournal_search_sql( array $word ) {
+	global $wpdb;
+	$or   = array();
+	$vals = array();
+
+	$text = isset( $word['text'] ) ? (string) $word['text'] : '';
+	if ( '' !== $text ) {
+		// Details are JSON, where letters outside ASCII are escape codes: the
+		// database can't ignore their case, so the usual spellings are tried.
+		$spellings = array( $text );
+		if ( function_exists( 'mb_strtolower' ) ) {
+			$lower       = mb_strtolower( $text );
+			$spellings[] = $lower;
+			$spellings[] = mb_strtoupper( mb_substr( $lower, 0, 1 ) ) . mb_substr( $lower, 1 );
+			$spellings[] = mb_strtoupper( $text );
+		}
+		foreach ( array_unique( $spellings ) as $spelling ) {
+			$or[]   = 'data LIKE %s';
+			$vals[] = '%' . $wpdb->esc_like( substr( (string) wp_json_encode( $spelling ), 1, -1 ) ) . '%';
+		}
+	}
+	foreach ( isset( $word['events'] ) ? (array) $word['events'] : array() as $pair ) {
+		$parts = explode( '/', (string) $pair, 2 );
+		if ( 2 === count( $parts ) ) {
+			$or[] = '(source = %s AND event = %s)';
+			array_push( $vals, sanitize_key( $parts[0] ), sanitize_key( $parts[1] ) );
+		}
+	}
+	foreach ( isset( $word['objects'] ) ? (array) $word['objects'] : array() as $type => $ids ) {
+		$ids = array_filter( array_map( 'absint', (array) $ids ) );
+		if ( $ids ) {
+			$or[]   = '(object_type = %s AND object_id IN (' . implode( ', ', array_fill( 0, count( $ids ), '%d' ) ) . '))';
+			$vals[] = sanitize_key( $type );
+			$vals   = array_merge( $vals, array_values( $ids ) );
+		}
+	}
+	return $or ? array( '(' . implode( ' OR ', $or ) . ')', $vals ) : array( '1=1', array() );
+}
+
+/**
+ * @return array[] Kinds of events in the journal: source, event, object_type.
+ */
+function cljournal_event_types() {
+	global $wpdb;
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- live log.
+	return (array) $wpdb->get_results( $wpdb->prepare( 'SELECT DISTINCT source, event, object_type FROM %i', cljournal_table() ), ARRAY_A );
+}
+
+/**
  * Adds a note written by a person. Written at once rather than buffered, so
  * the screen that added it can show it straight away.
  *
- * @param string $text Plain text; trimmed to CLJOURNAL_NOTE_MAX_LENGTH characters.
- * @param int    $time Unix timestamp the note is about.
+ * @param string $text        Plain text; trimmed to CLJOURNAL_NOTE_MAX_LENGTH characters.
+ * @param int    $time        Unix timestamp the note is about.
+ * @param string $object_type What the note is about, 'site' for the site as a whole.
+ * @param int    $object_id   Object ID, 0 for the site.
  * @return int Row ID, 0 on failure.
  */
-function cljournal_add_note( $text, $time ) {
+function cljournal_add_note( $text, $time, $object_type = 'site', $object_id = 0 ) {
 	global $wpdb;
 
 	$text = trim( sanitize_text_field( (string) $text ) );
@@ -345,8 +431,8 @@ function cljournal_add_note( $text, $time ) {
 			'occurred_at' => gmdate( 'Y-m-d H:i:s', (int) $time ),
 			'source'      => 'note',
 			'event'       => 'added',
-			'object_type' => 'site',
-			'object_id'   => 0,
+			'object_type' => $object_id ? substr( sanitize_key( $object_type ), 0, 32 ) : 'site',
+			'object_id'   => absint( $object_id ),
 			'actor_id'    => get_current_user_id(),
 			'data'        => wp_json_encode( array( 'text' => $text ) ),
 		),
