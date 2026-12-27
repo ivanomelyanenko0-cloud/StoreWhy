@@ -1,6 +1,6 @@
 === StoreWhy – Sales Analytics & Change Timeline for WooCommerce ===
 Contributors: lukystile
-Tags: woocommerce analytics, sales report, woocommerce reports, product views, analytics
+Tags: woocommerce analytics, sales report, woocommerce reports, product views, change log
 Requires at least: 6.3
 Tested up to: 7.2
 Stable tag: 1.3.0
@@ -13,6 +13,8 @@ WooCommerce analytics with context: daily sales, product views and add-to-cart i
 == Description ==
 
 Most reports tell you *what* happened: sales went down on Tuesday. **StoreWhy**, a WooCommerce analytics and sales report plugin, puts your numbers next to *what changed on your site* that day, so the likely reason is right there: a promo banner was removed, a free-shipping bar was switched off, a product went out of stock, a price changed, a plugin was updated.
+
+**[Try the live demo](https://founder.cognitolab.net/storewhy-demo/index.html)**: a real WooCommerce store in your browser, with a year of sample sales and changes to look through. No install needed.
 
 * **What stood out.** StoreWhy spots the days when the whole store was well above or below its usual level, for revenue and for product views, and lists what changed on the site around them. Each day is compared with the median of the same weekday over the four weeks before it, so a quiet Sunday is not flagged for being a Sunday, and days with very few orders are not judged at all, so two orders instead of four is not called a 50% drop. Consecutive unusual days are grouped into one episode.
 * **What happened on this day?** Open any day to see its revenue, orders, product views and add-to-cart next to the usual level for that weekday, the changes recorded on the site that day and in the days before it, your notes, and the day's best sellers.
@@ -98,7 +100,10 @@ StoreWhy's daily numbers are removed. The change timeline is shared with other C
 
 1. Revenue and product views per day, with markers on days something changed on the site.
 2. The day-by-day table: a drop in views and sales next to the change made that day.
-3. Top products with the views-to-purchase rate, and settings.
+3. Top products with the views-to-purchase rate.
+4. What happened on one day: the numbers next to the usual level for that weekday, where buyers came from, and what changed on the site.
+5. Where buyers came from over the last 30 days, compared with the 30 days before.
+6. What stood out: unusual days with the changes made around them.
 
 == Changelog ==
 
